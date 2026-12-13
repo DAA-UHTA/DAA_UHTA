@@ -532,10 +532,6 @@ button {
   color: var(--muted);
 }
 
-.hero--page .hero__grid {
-  grid-template-columns: 1fr;
-}
-
 .hero--page .hero__copy {
   max-width: 820px;
 }

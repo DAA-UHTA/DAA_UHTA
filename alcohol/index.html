@@ -282,6 +282,60 @@
           </div>
           <p class="hero__note">Можно прийти без звонка. Говорить не обязательно.</p>
         </div>
+
+        <aside class="meeting-card" id="meeting-card" aria-labelledby="meeting-card-title">
+          <div class="meeting-card__head">
+            <span class="meeting-card__kicker" id="meeting-card-title">Ближайшее собрание</span>
+            <span class="status" id="meeting-status">
+              <span class="status__dot"></span>
+              <span id="meeting-status-text">по времени Ухты</span>
+            </span>
+          </div>
+
+          <div class="timer" role="timer" aria-live="off">
+            <p class="timer__date" id="timer-date">Пн, Ср — 18:30 · Сб — 11:00</p>
+            <p class="timer__value" id="timer-value">18:30</p>
+            <p class="timer__note" id="timer-note">воскресенье — 14:00 онлайн</p>
+          </div>
+
+          <div class="meeting-card__rule"></div>
+
+          <div class="meeting-card__details">
+            <div class="detail detail--address" id="meeting-address">
+              <span class="detail__label">Адрес</span>
+              <p>Ухта, ул. Ленина, 8<br><span>с торца здания · вывеска «Клуб трезвости»</span></p>
+              <a class="button button--light detail__route" href="#location">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+                Как попасть
+              </a>
+            </div>
+
+            <a class="meeting-card__zoom" id="meeting-zoom" href="https://us02web.zoom.us/j/5810417132?pwd=YUd3dExpTjlDbWpnYy9WT0FSNWtmZz09" target="_blank" rel="noopener noreferrer" hidden>
+              <span class="meeting-card__zoom-text">
+                <span class="meeting-card__zoom-label">Онлайн-собрание</span>
+                <strong>Подключиться в Zoom</strong>
+                <span class="meeting-card__zoom-note">Откроется в новой вкладке</span>
+              </span>
+              <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+
+            <div class="detail">
+              <span class="detail__label">Формат</span>
+              <p id="meeting-format">очно · 1 час</p>
+            </div>
+          </div>
+
+          <div class="meeting-card__actions">
+            <a class="button button--light" href="tel:+79042704817" aria-label="Позвонить: 8 (904) 270-48-17">
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+              Позвонить
+            </a>
+            <a class="button button--ghost-light" href="https://max.ru/join/2Rs87o_NtTabZq_IQCp6aqEp9QIhnhSAPngusudjki0" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>
+              MAX
+            </a>
+          </div>
+        </aside>
       </div>
     </section>
 
