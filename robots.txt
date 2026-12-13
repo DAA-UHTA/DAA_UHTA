@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /tools/
 
 Sitemap: https://daa-uhta.github.io/DAA_UHTA/sitemap.xml
