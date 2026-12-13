@@ -13,7 +13,7 @@
   const meetingAddress = document.getElementById("meeting-address");
   const meetingZoom = document.getElementById("meeting-zoom");
 
-  if (!timerDate || !timerValue || !timerNote) return;
+  if (timerDate && timerValue && timerNote) {
 
   const rows = Array.from(document.querySelectorAll(".meeting-row[data-day]"));
   const meetings = rows
@@ -194,6 +194,18 @@
     if (!document.hidden) update();
   });
 
+  /* Tiny test hook, enabled only with ?debug=1. */
+  if (new URLSearchParams(window.location.search).has("debug")) {
+    window.__meetingDebug = {
+      meetings,
+      getUkhtaParts,
+      getNextMeeting,
+      formatCountdown,
+      formatMeetingDate
+    };
+  }
+  }
+
   /* Lazily load the Yandex map only after an explicit click. */
   const mapButton = document.getElementById("show-map");
   const mapFrame = document.getElementById("map-frame");
@@ -280,14 +292,4 @@
     });
   });
 
-  /* Tiny test hook, enabled only with ?debug=1. */
-  if (new URLSearchParams(window.location.search).has("debug")) {
-    window.__meetingDebug = {
-      meetings,
-      getUkhtaParts,
-      getNextMeeting,
-      formatCountdown,
-      formatMeetingDate
-    };
-  }
 })();
