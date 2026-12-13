@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /tools/
 
-Sitemap: https://daa-uhta.github.io/DAA_UHTA/sitemap.xml
+Sitemap: https://daa-put-ukhta.pages.dev/sitemap.xml
