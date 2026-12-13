@@ -843,28 +843,6 @@ button {
   line-height: 1.7;
 }
 
-.daa-logo {
-  width: min(320px, 100%);
-  margin: 0 0 24px;
-  padding: 16px 18px 14px;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 8px 24px rgba(31, 58, 46, 0.06);
-}
-
-.daa-logo img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.daa-logo figcaption {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 11.5px;
-  line-height: 1.45;
-}
-
 .section__note {
   max-width: 62ch;
   margin-top: 26px;
@@ -1633,10 +1611,6 @@ button {
     max-width: none;
     padding: 24px 21px;
     border-radius: 22px;
-  }
-
-  .daa-logo {
-    width: min(280px, 100%);
   }
 
   .meeting-card__zoom {
