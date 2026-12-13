@@ -2,7 +2,6 @@
   "use strict";
 
   const UKHTA_OFFSET_HOURS = 3;
-  const ZOOM_URL = "https://us02web.zoom.us/j/5810417132?pwd=YUd3dExpTjlDbWpnYy9WT0FSNWtmZz09";
   const DAY_NAMES = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
 
   const timerDate = document.getElementById("timer-date");
@@ -11,7 +10,8 @@
   const meetingStatus = document.getElementById("meeting-status");
   const meetingStatusText = document.getElementById("meeting-status-text");
   const meetingFormat = document.getElementById("meeting-format");
-  const meetingJoin = document.getElementById("meeting-join");
+  const meetingAddress = document.getElementById("meeting-address");
+  const meetingZoom = document.getElementById("meeting-zoom");
 
   if (!timerDate || !timerValue || !timerNote) return;
 
@@ -124,19 +124,14 @@
   let lastMode = null;
   let lastFormat = null;
 
-  function updateJoinLink(mode) {
-    if (!meetingJoin) return;
+  function updateMeetingPlace(mode) {
+    const isOnline = mode === "online";
 
-    if (mode === "online") {
-      meetingJoin.href = ZOOM_URL;
-      meetingJoin.target = "_blank";
-      meetingJoin.rel = "noopener noreferrer";
-      meetingJoin.innerHTML = 'Подключиться в Zoom <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>';
-    } else {
-      meetingJoin.href = "#location";
-      meetingJoin.removeAttribute("target");
-      meetingJoin.removeAttribute("rel");
-      meetingJoin.innerHTML = 'Как найти <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>';
+    if (meetingAddress) {
+      meetingAddress.hidden = isOnline;
+    }
+    if (meetingZoom) {
+      meetingZoom.hidden = !isOnline;
     }
   }
 
@@ -183,7 +178,7 @@
     }
 
     if (lastMode !== next.mode) {
-      updateJoinLink(next.mode);
+      updateMeetingPlace(next.mode);
       lastMode = next.mode;
     }
 
